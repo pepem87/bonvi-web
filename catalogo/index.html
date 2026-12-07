@@ -144,7 +144,7 @@ function render(){
  const started=Boolean(q||cat||brand||range!=="TODOS"||basis!=="unitario");
  const alias=aliases[q]||"";
  filtered=started?products.filter(p=>{
- const haystack=norm([p.codigo,p.nombre,p.familia,p.presentacion,p.categoria,p.marca].join(" "));
+ const haystack=norm([p.codigo,p.nombre,p.marca].join(" "));
  const textMatch=!q||haystack.includes(q)||(alias&&p.categoria===alias);
  return textMatch&&matchCat(p.categoria,cat)&&(!brand||p.marca===brand)&&inRange(price(p),range);
  }):[];

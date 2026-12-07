@@ -1,0 +1,34 @@
+name: Validar buscador público BON VI
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'catalogo/index.html'
+      - 'tests/test_catalog_search.py'
+      - '.github/workflows/validar-buscador-catalogo.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'catalogo/index.html'
+      - 'tests/test_catalog_search.py'
+      - '.github/workflows/validar-buscador-catalogo.yml'
+permissions:
+  contents: read
+jobs:
+  test_busqueda:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Comprobar búsquedas con catálogo real
+        run: python -m unittest discover -s tests -p 'test_catalog_search.py' -v
+      - name: Comprobar sintaxis del JavaScript real
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          h=Path('catalogo/index.html').read_text()
+          scripts=re.findall(r'<script(?:\s[^>]*)?>([\s\S]*?)</script>', h)
+          assert scripts
+          Path('/tmp/bonvi_catalog_search.js').write_text(scripts[-1])
+          PY
+          node --check /tmp/bonvi_catalog_search.js
