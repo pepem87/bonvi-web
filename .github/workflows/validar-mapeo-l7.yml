@@ -1,0 +1,22 @@
+name: Validar clasificación de nuevas familias L7
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - scripts/catalog_family_overrides.json
+      - tests/test_catalog_family_mapping.py
+      - .github/workflows/validar-mapeo-l7.yml
+  push:
+    branches: [main]
+    paths:
+      - scripts/catalog_family_overrides.json
+      - tests/test_catalog_family_mapping.py
+      - .github/workflows/validar-mapeo-l7.yml
+permissions:
+  contents: read
+jobs:
+  familias:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m unittest discover -s tests -p 'test_catalog_family_mapping.py' -v
