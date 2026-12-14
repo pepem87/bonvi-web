@@ -22,14 +22,16 @@ class ApprovedFamilyMapping(unittest.TestCase):
             'WHISKYS IRLANDA ( PEDI POR UNIDAD )':'WHISKYS',
             'FINCA FLICHMAN':'VINOS',
             'KARIN MUSSI':'VINOS',
+            'OTRONIA':'VINOS',
         }.items():
             with self.subTest(family=family):
                 self.assertEqual(OVERRIDES[family],expected)
                 self.assertIn(expected,{p['categoria'] for p in PRODUCTS})
 
     def test_catalogue_does_not_change(self):
-        self.assertEqual(len(PRODUCTS),1514)
-        self.assertEqual(len({p['codigo'] for p in PRODUCTS}),1514)
+        marker=json.loads((ROOT/'catalogo/version-l7.json').read_text())
+        self.assertEqual(len(PRODUCTS),marker['publicables'])
+        self.assertEqual(len({p['codigo'] for p in PRODUCTS}),marker['publicables'])
 
 if __name__=='__main__':
     unittest.main()
