@@ -32,7 +32,7 @@ jobs:
           from pathlib import Path
           import re
           html=Path('catalogo/index.html').read_text()
-          scripts=re.findall(r'<script(?:\\s[^>]*)?>([\\s\\S]*?)</script>',html)
+          scripts=re.findall(r'<script(?:\s[^>]*)?>([\s\S]*?)</script>',html)
           assert scripts
           Path('/tmp/bonvi-gifts.js').write_text(scripts[-1])
           PY
