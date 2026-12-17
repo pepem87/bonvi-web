@@ -7,8 +7,8 @@ const doc=fs.readFileSync(path.join(__dirname,'../catalogo/index.html'),'utf8');
 const dom=new JSDOM(doc,{runScripts:'dangerously',url:'https://bonvimercat.com.ar/catalogo/'});
 const el=id=>dom.window.document.getElementById(id);
 const get=key=>dom.window.document.querySelector('[data-gift="'+key+'"]');
-const amount=()=>parseInt(el('count').textContent.match(/^\\d+/)?.[0]||0,10);
-const catalog=JSON.parse(doc.match(/const products=(\\[.*?\\]);\\s*(?=const aliases=)/s)[1]);
+const amount=()=>parseInt(el('count').textContent.match(/^\d+/)?.[0]||0,10);
+const catalog=JSON.parse(doc.match(/const products=(\[.*?\]);\s*(?=const aliases=)/s)[1]);
 
 assert.equal(catalog.length,1527);
 assert.match(el('count').textContent,/Buscá/);
