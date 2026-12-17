@@ -57,6 +57,18 @@ h1{font:700 clamp(30px,6vw,45px) Georgia,serif;margin:8px}
 .price-tooltip{display:none;position:absolute;right:0;bottom:calc(100% + 8px);width:min(265px,70vw);background:#173d31;color:#fffaf1;border-radius:10px;padding:11px 13px;box-shadow:0 8px 24px #0003;font:12px/1.5 system-ui,sans-serif;text-align:left;z-index:40}
 .price-info:hover .price-tooltip,.price-info:focus-within .price-tooltip,.price-info.is-open .price-tooltip{display:block}
 @media(max-width:700px){.header-inner{justify-content:center;gap:6px;padding:10px 0}.catalog-header .brand img{height:48px}.header-links{gap:13px;justify-content:center}.header-links a{font-size:12px;padding:8px 0}}
+
+/* BON VI · Presentaciones especiales y sugerencias de regalo */
+.gift-panel{background:#fffaf1;border-color:#d6c7a6}
+.gift-panel h2{font:700 23px Georgia,serif;margin:0 0 7px}
+.gift-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:13px}
+.gift-choices button{border:1px solid #ab966f;background:#fffdf8;color:#173d31;border-radius:16px;padding:15px 12px;cursor:pointer;font:700 16px Georgia,serif;box-shadow:0 3px 10px #1b2f2411}
+.gift-choices button small{display:block;margin-top:5px;font:600 12px system-ui;color:#647369}
+.gift-choices button[aria-pressed="true"]{background:#173d31;color:#fffaf1;border-color:#173d31}
+.gift-choices button[aria-pressed="true"] small{color:#e6dfc9}
+.gift-choices button:focus-visible{outline:3px solid #b58b49;outline-offset:3px}
+.gift-note{font:12px/1.4 system-ui;color:#355343;background:#f4f0e7;border-left:3px solid #b58b49;border-radius:4px;margin:7px 0 4px;padding:6px 8px}
+@media(max-width:700px){.gift-choices{grid-template-columns:1fr}.gift-panel h2{font-size:21px}}
 </style><meta name="description" content="Conocé el catálogo de BON VI MERCAT en La Plata: vinos, champagnes, cervezas, aperitivos, whiskys, aceites y acetos. Consultá precios por bulto o unidad.">
 <link rel="canonical" href="https://bonvimercat.com.ar/catalogo/">
 <meta property="og:locale" content="es_AR">
@@ -73,6 +85,15 @@ h1{font:700 clamp(30px,6vw,45px) Georgia,serif;margin:8px}
 <section class="panel"><h2>¿Qué estás buscando?</h2><p class="muted">Buscá por código, marca o producto.</p>
 <div class="searchrow"><input id="search" type="search" aria-label="Buscar" placeholder="🔎 Código, Chandon, jugo, Fernet..."><button type="button" id="clear" class="clear">✕ Limpiar</button></div></section>
 <div class="categories" id="categories"></div>
+<section class="panel gift-panel" aria-labelledby="giftTitle">
+<h2 id="giftTitle">Opciones para regalar</h2>
+<p class="muted">Elegí una presentación especial o explorá nuestra selección para regalos y sorteos empresariales.</p>
+<div class="gift-choices" id="giftChoices">
+<button type="button" data-gift="estuches" aria-pressed="false">🎁 Estuches y cajas especiales<small id="giftEstuchesCount">Presentaciones identificadas</small></button>
+<button type="button" data-gift="regalos" aria-pressed="false">✨ Ideas para regalar<small id="giftRegalosCount">Vinos, espumantes y más</small></button>
+</div>
+<p class="tip">La selección para regalar no implica estuche. Revisá siempre la modalidad de venta por unidad o bulto; presentación y disponibilidad sujetas a confirmación.</p>
+</section>
 <section class="panel"><h2>Filtrar resultados</h2><div class="filters">
 <div><label for="category">Categoría</label><select id="category"></select></div>
 <div><label for="range">Rango de precio</label><select id="range"><option>TODOS</option><option>HASTA $10.000</option><option>$10.001 A $15.000</option><option>$15.001 A $20.000</option><option>$20.001 A $30.000</option><option>MÁS DE $30.000</option></select></div>
@@ -103,6 +124,7 @@ const products=[{"codigo":"2063","nombre":"CORDERO CON PIEL DE LOBO  CHARDONAY 7
 const aliases={"jugo": "JUGOS Y POLVOS", "jugos": "JUGOS Y POLVOS", "polvo": "JUGOS Y POLVOS", "polvos": "JUGOS Y POLVOS", "champagne": "CHAMPAGNES", "champagnes": "CHAMPAGNES", "espumante": "CHAMPAGNES", "espumantes": "CHAMPAGNES", "cerveza": "CERVEZAS", "cervezas": "CERVEZAS", "vino": "VINOS", "vinos": "VINOS", "whisky": "WHISKYS", "whiskey": "WHISKYS", "whiskys": "WHISKYS", "gin": "GIN", "ginebra": "GIN", "vodka": "VODKA", "ron": "RON Y CACHAÇA", "cachaca": "RON Y CACHAÇA", "licor": "ANÍS Y LICORES", "licores": "ANÍS Y LICORES", "aperitivo": "APERITIVOS", "aperitivos": "APERITIVOS", "sidra": "SIDRAS", "sidras": "SIDRAS", "aceite": "ACEITES", "aceites": "ACEITES"};
 const chipIcons={"VINOS": "assets/button_icons/vinos.webp", "CHAMPAGNES": "assets/button_icons/champagnes.webp", "CERVEZAS": "assets/button_icons/cervezas.webp", "JUGOS Y POLVOS": "assets/button_icons/jugos.webp", "WHISKYS": "assets/button_icons/whiskys.webp", "APERITIVOS": "assets/button_icons/aperitivos.webp", "ACEITES": "assets/button_icons/aceites.webp", "OTROS": "assets/button_icons/otros.webp"};
 const cats=["VINOS","CHAMPAGNES","CERVEZAS","JUGOS Y POLVOS","WHISKYS","APERITIVOS","ACEITES","OTROS"];
+const giftCatalog={"354":{"nota":"Caja de madera; bulto x4"},"355":{"nota":"Caja de madera x3 botellas"},"767":{"nota":"Caja de madera x4 botellas"},"837":{"nota":"Caja de madera x4 botellas"},"936":{"nota":"Caja de madera; bulto x6"},"939":{"nota":"Caja de madera; venta por bulto x3"},"978":{"nota":"Estuche de cartón; bulto x6"},"1037":{"nota":"Estuche de madera con magnum 1,5 L"},"1076":{"nota":"Caja de madera x3 botellas"},"1078":{"nota":"Caja de madera x3 botellas"},"1085":{"nota":"Caja de madera x3 botellas"},"1140":{"nota":"Estuche con 3 botellas variadas; venta por estuche"},"1409":{"nota":"Estuche x3 botellas; confirmar armado"},"1410":{"nota":"Estuche con 3 botellas; venta por estuche"},"1455":{"nota":"Caja de madera x3 botellas"},"1544":{"nota":"Estuche de cartón; bulto x6"},"1547":{"nota":"Estuche de madera para magnum 1,5 L"},"1583":{"nota":"Caja de madera con botella de 3 L"},"1587":{"nota":"Estuche Colomé: Auténtico + Estate Malbec; bulto x6"},"1746":{"nota":"Estuche de 3 botellas"},"1806":{"nota":"Estuche individual de Jameson Black Barrel"},"1831":{"nota":"Caja de madera x6 botellas"},"1919":{"nota":"Estuche con 4 botellas; venta por estuche"},"1925":{"nota":"Gift pack de miniaturas para degustación"},"2091":{"nota":"Estuche de 2 botellas y decantador"},"2177":{"nota":"Caja de madera x6 botellas"},"2227":{"nota":"Estuche metálico individual"},"2312":{"nota":"Presentación en estuche x4"},"2316":{"nota":"Bulto de 4 botellas con estuches individuales"},"2317":{"nota":"Bulto de 4 botellas con estuches individuales"},"2318":{"nota":"Bulto de 4 botellas con estuches individuales"},"2337":{"nota":"Caja de madera x4 botellas"},"2475":{"nota":"Presentación en estuche x4"},"2492":{"nota":"Cofre de colección con 7 vinos"},"2493":{"nota":"Presentación especial en estuche / cuadro"},"2494":{"nota":"Presentación especial en estuche / lámpara"},"2496":{"nota":"Estuche x3 botellas"},"2521":{"nota":"Estuche de madera x6 varietales"},"2539":{"nota":"Presentación con estuche de madera; bulto x6"},"2562":{"nota":"Estuche individual tipo tubo"},"2563":{"nota":"Estuche individual tipo tubo"},"2565":{"nota":"Estuche de madera; bulto x6"},"2566":{"nota":"Estuche de madera; bulto x6"},"2593":{"nota":"Estuche x4 botellas"},"2594":{"nota":"Estuche x4 botellas"},"2597":{"nota":"Estuche x4 botellas"},"2598":{"nota":"Estuche x4 botellas"}};
 const $=id=>document.getElementById(id);
 const norm=s=>String(s||"").normalize("NFD").split("").filter(c=>{const n=c.charCodeAt(0);return n<768||n>879}).join("").toLowerCase();
 const money=n=>"$ "+Number(n).toLocaleString("es-AR",{maximumFractionDigits:2});
@@ -111,12 +133,25 @@ const catName=c=>c==="ACEITES"?"ACEITES Y ACETOS":c==="JUGOS Y POLVOS"?"JUGOS":c
 const matchCat=(actual,chosen)=>!chosen||(chosen==="APERITIVOS"?["APERITIVOS","GIN"].includes(actual):chosen==="OTROS"?["CUIDADO PERSONAL Y HOGAR","VARIADOS"].includes(actual):actual===chosen);
 const inRange=(n,r)=>r==="TODOS"||(r==="HASTA $10.000"?n<=10000:r==="$10.001 A $15.000"?n>10000&&n<=15000:r==="$15.001 A $20.000"?n>15000&&n<=20000:r==="$20.001 A $30.000"?n>20000&&n<=30000:n>30000);
 const price=p=>Number(p[$("pricetype").value]);
+const giftPremiumNames=/TRUMPETER|RUTINI|LUIGI BOSCA|DV CATENA|SALENTEIN|FINCA SOPHENIA|ZUCCARDI Q|KAIKEN ULTRA|CASA BOHER|ESCORIHUELA.*GRAN RESERVA|NAVARRO.*ALEGORIA|ALMA NEGRA|MOSQUITA MUERTA|LA FLOR|LAS PERDICES RESERVA|FINCA LA ANITA|ANDELUNA ALTITUD|COLOME|HUENTALA|NORTON PRIVADA|ALTOS LAS HORMIGAS MALBEC RESERVA/i;
+const giftIdea=p=>Boolean(giftCatalog[p.codigo])
+ ||(p.categoria==="VINOS"&&(Number(p.unitario)>=24000||(Number(p.unitario)>=8000&&giftPremiumNames.test(p.nombre))))
+ ||(p.categoria==="CHAMPAGNES"&&Number(p.unitario)>=9500)
+ ||(p.categoria==="GIN"&&Number(p.unitario)>=13000)
+ ||(p.categoria==="WHISKYS"&&Number(p.unitario)>=25000)
+ ||(p.categoria==="ACEITES"&&p.tipo==="unidad"&&Number(p.unitario)>=10000)
+ ||(p.categoria==="RON Y CACHAÇA"&&Number(p.unitario)>=30000)
+ ||(p.categoria==="ANÍS Y LICORES"&&p.tipo==="unidad"&&Number(p.unitario)>=22000)
+ ||(p.categoria==="VODKA"&&p.tipo==="unidad"&&Number(p.unitario)>=16000)
+ ||p.categoria==="TEQUILA";
 const perPage=80;
-let page=1, filtered=[],signature="";
+let page=1, filtered=[],signature="",giftMode="";
 $("category").innerHTML='<option value="">TODAS LAS CATEGORÍAS</option>'+[...new Set(products.map(p=>p.categoria).filter(c=>c&&c!=="OTROS"))].sort().map(c=>'<option value="'+esc(c)+'">'+esc(catName(c))+'</option>').join("")+'<option value="OTROS">OTROS</option>';
 $("brand").innerHTML='<option value="">TODAS LAS MARCAS</option>'+[...new Set(products.map(p=>p.marca).filter(Boolean))].sort().map(b=>'<option value="'+esc(b)+'">'+esc(b)+'</option>').join("");
 $("categories").innerHTML=cats.map(c=>'<button type="button" data-cat="'+esc(c)+'" aria-pressed="false">'+(chipIcons[c]?'<img loading="lazy" alt="" src="'+esc(chipIcons[c])+'">':"")+esc(catName(c))+'</button>').join("");
 $("bottomPDF").innerHTML=document.querySelector(".pdf .download")?document.querySelector(".pdf .download").outerHTML:"";
+$("giftEstuchesCount").textContent=products.filter(p=>giftCatalog[p.codigo]).length+" presentaciones";
+$("giftRegalosCount").textContent=products.filter(giftIdea).length+" ideas seleccionadas";
 const pager=(place,pages)=>{const target=$(place);if(pages<=1){target.innerHTML="";return}target.innerHTML='<button type="button" data-move="-1" '+(page===1?"disabled":"")+'>← ANTERIOR</button><span>Página '+page+' de '+pages+'</span><button type="button" data-move="1" '+(page===pages?"disabled":"")+'>SIGUIENTE →</button>';target.querySelectorAll("[data-move]").forEach(b=>b.addEventListener("click",()=>{page+=Number(b.dataset.move);paint();$("count").scrollIntoView({block:"center",behavior:"smooth"})}))};
 function paint(){
  const pages=Math.max(1,Math.ceil(filtered.length/perPage));
@@ -127,38 +162,42 @@ function paint(){
  const badge=bulk?"📦 VENTA POR BULTO · x"+p.uxb:"🍾 VENTA POR UNIDAD";
  const fallback='<span class="fallback">'+esc(p.icono_categoria||"🍾")+'</span>';
  const photo=p.imagen?'<img loading="lazy" alt="'+esc(p.nombre)+'" src="'+esc(p.imagen)+'">':p.imagen_categoria?'<img loading="lazy" alt="Ilustración de categoría '+esc(p.categoria)+'" src="'+esc(p.imagen_categoria)+'">':fallback;
+ const packaging=giftCatalog[p.codigo];
  const reference=bulk?'<div class="unit">Referencia por unidad: '+money(p.unitario)+' <span class="price-info"><button type="button" class="info-trigger" aria-label="Información del precio por unidad" aria-expanded="false" title="Información del precio">i</button><span class="price-tooltip" role="tooltip">El precio publicado corresponde al bulto completo. El valor por unidad es informativo y no implica venta individual.</span></span></div>':"";
- return '<article class="product"><div class="product-photo">'+photo+'</div><div class="product-body"><div class="catname">'+esc(p.categoria)+'</div><h2><a href="productos/'+encodeURIComponent(p.slug)+'/index.html">'+esc(p.nombre)+'</a></h2><div class="product-code">CÓDIGO '+esc(p.codigo)+'</div><div class="muted">'+(p.presentacion?'Presentación: '+esc(p.presentacion):"")+'</div><div class="sale-row"><span class="sale-badge'+(bulk?' bulk':'')+'">'+badge+'</span><div class="price-wrap"><div class="price-label">'+(bulk?"Precio bulto x"+p.uxb:"Precio por unidad")+'</div><div class="price">'+money(p.precio)+'</div>'+reference+'</div></div></div></article>';
+ return '<article class="product"><div class="product-photo">'+photo+'</div><div class="product-body"><div class="catname">'+esc(p.categoria)+'</div><h2><a href="productos/'+encodeURIComponent(p.slug)+'/index.html">'+esc(p.nombre)+'</a></h2><div class="product-code">CÓDIGO '+esc(p.codigo)+'</div><div class="muted">'+(p.presentacion?'Presentación: '+esc(p.presentacion):"")+'</div>'+(packaging?'<p class="gift-note"><strong>🎁 Presentación especial:</strong> '+esc(packaging.nota)+'</p>':"")+'<div class="sale-row"><span class="sale-badge'+(bulk?' bulk':'')+'">'+badge+'</span><div class="price-wrap"><div class="price-label">'+(bulk?"Precio bulto x"+p.uxb:"Precio por unidad")+'</div><div class="price">'+money(p.precio)+'</div>'+reference+'</div></div></div></article>';
  }).join("");
- const started=Boolean($("search").value.trim()||$("category").value||$("brand").value||$("range").value!=="TODOS"||$("pricetype").value!=="unitario");
+ const started=Boolean($("search").value.trim()||$("category").value||$("brand").value||$("range").value!=="TODOS"||$("pricetype").value!=="unitario"||giftMode);
  $("count").textContent=started?filtered.length+" producto(s) encontrado(s)"+(filtered.length?" · Mostrando "+(start+1)+"–"+(start+visible.length):""):"Buscá o seleccioná una categoría para comenzar.";
  $("empty").hidden=filtered.length!==0;
  $("empty").textContent=started?"No encontramos productos con esos filtros. Probá ampliar el rango de precio, cambiar la marca o limpiar los filtros.":"🔎 Escribí algo, tocá una categoría o usá los filtros de precio y marca para empezar.";
  pager("topPager",pages);pager("bottomPager",pages);
  document.querySelectorAll("[data-cat]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.cat===$("category").value)));
+ document.querySelectorAll("[data-gift]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.gift===giftMode)));
 }
 function render(){
  const q=norm($("search").value.trim()),cat=$("category").value,brand=$("brand").value,range=$("range").value,basis=$("pricetype").value,sort=$("sort").value;
- const sig=[q,cat,brand,range,basis,sort].join("|");
+ const sig=[q,cat,brand,range,basis,sort,giftMode].join("|");
  if(sig!==signature){page=1;signature=sig}
- const started=Boolean(q||cat||brand||range!=="TODOS"||basis!=="unitario");
+ const started=Boolean(q||cat||brand||range!=="TODOS"||basis!=="unitario"||giftMode);
  const alias=aliases[q]||"";
  filtered=started?products.filter(p=>{
  const haystack=norm([p.codigo,p.nombre,p.marca].join(" "));
  const textMatch=!q||haystack.includes(q)||(alias&&p.categoria===alias);
- return textMatch&&matchCat(p.categoria,cat)&&(!brand||p.marca===brand)&&inRange(price(p),range);
+ return textMatch&&matchCat(p.categoria,cat)&&(!brand||p.marca===brand)&&inRange(price(p),range)&&(giftMode!=="estuches"||Boolean(giftCatalog[p.codigo]))&&(giftMode!=="regalos"||giftIdea(p));
  }):[];
  if(sort==="asc")filtered.sort((a,b)=>price(a)-price(b)||a.nombre.localeCompare(b.nombre));
  else if(sort==="desc")filtered.sort((a,b)=>price(b)-price(a)||a.nombre.localeCompare(b.nombre));
  else if(sort==="name")filtered.sort((a,b)=>norm(a.nombre).localeCompare(norm(b.nombre)));
- $("selection").textContent="Selección actual: "+(cat||"Todas las categorías")+" · "+range+" · "+(basis==="unitario"?"por unidad":"por presentación de venta")+" · "+(brand||"Todas las marcas")+" · "+$("sort").selectedOptions[0].text;
+ else if(giftMode==="regalos")filtered.sort((a,b)=>Number(Boolean(giftCatalog[b.codigo]))-Number(Boolean(giftCatalog[a.codigo])));
+ $("selection").textContent="Selección actual: "+(cat||"Todas las categorías")+" · "+range+" · "+(basis==="unitario"?"por unidad":"por presentación de venta")+" · "+(brand||"Todas las marcas")+" · "+$("sort").selectedOptions[0].text+(giftMode?" · "+(giftMode==="estuches"?"Estuches y cajas especiales":"Ideas para regalar"):"");
  paint();
 }
 document.addEventListener("click",event=>{const trigger=event.target.closest(".info-trigger");document.querySelectorAll(".price-info.is-open").forEach(box=>{if(!trigger||!box.contains(trigger)){box.classList.remove("is-open");const btn=box.querySelector(".info-trigger");if(btn)btn.setAttribute("aria-expanded","false")}});if(trigger){event.preventDefault();const box=trigger.closest(".price-info");const open=!box.classList.contains("is-open");box.classList.toggle("is-open",open);trigger.setAttribute("aria-expanded",String(open))}});
 document.addEventListener("keydown",event=>{if(event.key==="Escape"){document.querySelectorAll(".price-info.is-open").forEach(box=>{box.classList.remove("is-open");box.querySelector(".info-trigger")?.setAttribute("aria-expanded","false")})}});
 document.querySelectorAll("[data-cat]").forEach(b=>b.addEventListener("click",()=>{$("category").value=$("category").value===b.dataset.cat?"":b.dataset.cat;render()}));
+document.querySelectorAll("[data-gift]").forEach(b=>b.addEventListener("click",()=>{giftMode=giftMode===b.dataset.gift?"":b.dataset.gift;render()}));
 ["search","category","brand","range","pricetype","sort"].forEach(id=>$(id).addEventListener("input",render));
-$("clear").addEventListener("click",()=>{$("search").value="";$("category").value="";$("brand").value="";$("range").value="TODOS";$("pricetype").value="unitario";$("sort").value="default";render()});
+$("clear").addEventListener("click",()=>{giftMode="";$("search").value="";$("category").value="";$("brand").value="";$("range").value="TODOS";$("pricetype").value="unitario";$("sort").value="default";render()});
 const requestedCategory=new URLSearchParams(window.location.search).get("categoria");
 if(requestedCategory){const allowedCategory=cats.find(cat=>cat===requestedCategory.toUpperCase());if(allowedCategory){$("category").value=allowedCategory;}}
 render();
