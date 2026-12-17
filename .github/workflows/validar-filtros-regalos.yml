@@ -1,0 +1,45 @@
+name: Validar filtros regalos y estuches BON VI
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - catalogo/index.html
+      - scripts/catalog_gift_presentations.json
+      - tests/test_catalog_gifts.py
+      - tests/catalog_gifts_dom.test.js
+      - .github/workflows/validar-filtros-regalos.yml
+  push:
+    branches: [main]
+    paths:
+      - catalogo/index.html
+      - scripts/catalog_gift_presentations.json
+      - tests/test_catalog_gifts.py
+      - tests/catalog_gifts_dom.test.js
+      - .github/workflows/validar-filtros-regalos.yml
+permissions:
+  contents: read
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validar sintaxis JavaScript
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          html=Path('catalogo/index.html').read_text()
+          scripts=re.findall(r'<script(?:\s[^>]*)?>([\s\S]*?)</script>',html)
+          assert scripts
+          Path('/tmp/bonvi-gifts.js').write_text(scripts[-1])
+          PY
+          node --check /tmp/bonvi-gifts.js
+      - name: Preparar entorno de pruebas del DOM
+        run: npm install --no-save jsdom@26
+      - name: Comprobar DOM e interacción real
+        run: node tests/catalog_gifts_dom.test.js
+      - name: Validar mapa de SKUs y no regresiones
+        run: python -m unittest discover -s tests -p 'test_catalog_gifts.py' -v
