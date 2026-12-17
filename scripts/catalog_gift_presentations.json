@@ -1,0 +1,196 @@
+{
+  "version": "2026-12-17",
+  "l7_revisada": 23,
+  "criterio": "Solo estuches, cajas de madera, cofres y gift packs explícitos en la L7, más cuatro estuches x4 comprobados en la tienda de la bodega Otronia. Una caja de despacho x3/x4 sin evidencia de presentación de regalo NO ingresa en este filtro.",
+  "aclaracion": "La modalidad de venta y precio publicados permanecen sin cambio. Presentación física y stock a confirmar antes del pedido. La selección Ideas para regalar es editorial y no garantiza que el artículo incluya estuche.",
+  "estuches": {
+    "354": {
+      "nota": "Caja de madera; bulto x4",
+      "fuente": "L7"
+    },
+    "355": {
+      "nota": "Caja de madera x3 botellas",
+      "fuente": "L7"
+    },
+    "767": {
+      "nota": "Caja de madera x4 botellas",
+      "fuente": "https://vinea.com.ar/estuches-y-regaleria/"
+    },
+    "837": {
+      "nota": "Caja de madera x4 botellas",
+      "fuente": "L7"
+    },
+    "936": {
+      "nota": "Caja de madera; bulto x6",
+      "fuente": "L7"
+    },
+    "939": {
+      "nota": "Caja de madera; venta por bulto x3",
+      "fuente": "L7"
+    },
+    "978": {
+      "nota": "Estuche de cartón; bulto x6",
+      "fuente": "L7"
+    },
+    "1037": {
+      "nota": "Estuche de madera con magnum 1,5 L",
+      "fuente": "L7"
+    },
+    "1076": {
+      "nota": "Caja de madera x3 botellas",
+      "fuente": "https://www.lacavadenaon.com/productos/zuccardi-q-malbec-x-3-botellas/"
+    },
+    "1078": {
+      "nota": "Caja de madera x3 botellas",
+      "fuente": "L7"
+    },
+    "1085": {
+      "nota": "Caja de madera x3 botellas",
+      "fuente": "L7"
+    },
+    "1140": {
+      "nota": "Estuche con 3 botellas variadas; venta por estuche",
+      "fuente": "L7"
+    },
+    "1409": {
+      "nota": "Estuche x3 botellas; confirmar armado",
+      "fuente": "L7"
+    },
+    "1410": {
+      "nota": "Estuche con 3 botellas; venta por estuche",
+      "fuente": "L7"
+    },
+    "1455": {
+      "nota": "Caja de madera x3 botellas",
+      "fuente": "L7"
+    },
+    "1544": {
+      "nota": "Estuche de cartón; bulto x6",
+      "fuente": "L7"
+    },
+    "1547": {
+      "nota": "Estuche de madera para magnum 1,5 L",
+      "fuente": "L7"
+    },
+    "1583": {
+      "nota": "Caja de madera con botella de 3 L",
+      "fuente": "L7"
+    },
+    "1587": {
+      "nota": "Estuche Colomé: Auténtico + Estate Malbec; bulto x6",
+      "fuente": "L7"
+    },
+    "1746": {
+      "nota": "Estuche de 3 botellas",
+      "fuente": "L7"
+    },
+    "1806": {
+      "nota": "Estuche individual de Jameson Black Barrel",
+      "fuente": "L7"
+    },
+    "1831": {
+      "nota": "Caja de madera x6 botellas",
+      "fuente": "L7"
+    },
+    "1919": {
+      "nota": "Estuche con 4 botellas; venta por estuche",
+      "fuente": "L7"
+    },
+    "1925": {
+      "nota": "Gift pack de miniaturas para degustación",
+      "fuente": "L7"
+    },
+    "2091": {
+      "nota": "Estuche de 2 botellas y decantador",
+      "fuente": "L7"
+    },
+    "2177": {
+      "nota": "Caja de madera x6 botellas",
+      "fuente": "L7"
+    },
+    "2227": {
+      "nota": "Estuche metálico individual",
+      "fuente": "L7"
+    },
+    "2312": {
+      "nota": "Presentación en estuche x4",
+      "fuente": "L7"
+    },
+    "2316": {
+      "nota": "Bulto de 4 botellas con estuches individuales",
+      "fuente": "https://rosellboher.com.ar/productos/rosell-boher/rose.php"
+    },
+    "2317": {
+      "nota": "Bulto de 4 botellas con estuches individuales",
+      "fuente": "https://www.rosellboher.com/productos/casa-boher/extra-brut.php"
+    },
+    "2318": {
+      "nota": "Bulto de 4 botellas con estuches individuales",
+      "fuente": "https://www.rosellboher.com/productos/rosell-boher/brut.php"
+    },
+    "2337": {
+      "nota": "Caja de madera x4 botellas",
+      "fuente": "L7"
+    },
+    "2475": {
+      "nota": "Presentación en estuche x4",
+      "fuente": "L7"
+    },
+    "2492": {
+      "nota": "Cofre de colección con 7 vinos",
+      "fuente": "https://centraldevinos.com/productos/mil-demonios-cofre-arcangeles-x-7-botellas/"
+    },
+    "2493": {
+      "nota": "Presentación especial en estuche / cuadro",
+      "fuente": "L7"
+    },
+    "2494": {
+      "nota": "Presentación especial en estuche / lámpara",
+      "fuente": "L7"
+    },
+    "2496": {
+      "nota": "Estuche x3 botellas",
+      "fuente": "L7"
+    },
+    "2521": {
+      "nota": "Estuche de madera x6 varietales",
+      "fuente": "L7"
+    },
+    "2539": {
+      "nota": "Presentación con estuche de madera; bulto x6",
+      "fuente": "L7"
+    },
+    "2562": {
+      "nota": "Estuche individual tipo tubo",
+      "fuente": "L7"
+    },
+    "2563": {
+      "nota": "Estuche individual tipo tubo",
+      "fuente": "L7"
+    },
+    "2565": {
+      "nota": "Estuche de madera; bulto x6",
+      "fuente": "L7"
+    },
+    "2566": {
+      "nota": "Estuche de madera; bulto x6",
+      "fuente": "L7"
+    },
+    "2593": {
+      "nota": "Estuche x4 botellas",
+      "fuente": "https://tienda.grupoavinea.com/products/otronia-i-pinot-noir"
+    },
+    "2594": {
+      "nota": "Estuche x4 botellas",
+      "fuente": "https://tienda.grupoavinea.com/products/otronia-chardonnay"
+    },
+    "2597": {
+      "nota": "Estuche x4 botellas",
+      "fuente": "https://tienda.grupoavinea.com/products/otronia-riesling"
+    },
+    "2598": {
+      "nota": "Estuche x4 botellas",
+      "fuente": "https://tienda.grupoavinea.com/products/otronia-malbec"
+    }
+  }
+}
